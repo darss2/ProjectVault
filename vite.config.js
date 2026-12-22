@@ -6,6 +6,9 @@ const proxy={
 export default defineConfig({
  base:'/ProjectVault/dist/',
  resolve:{alias:{'react-native':'react-native-web'}},
- server:{proxy},
+ server:{
+  proxy,
+  fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/*.php','**/*.sql']},
+ },
  preview:{proxy},
 });

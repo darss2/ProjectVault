@@ -6,9 +6,9 @@
     "scripts": {
         "dev": "vite --host 0.0.0.0",
         "build": "vite build",
-        "test:responsive": "node scripts/check-responsive.mjs",
-        "test:auth-ui": "node scripts/check-auth-design.mjs",
-        "maya:tunnel": "node scripts/maya-tunnel.mjs"
+        "test:responsive": "node scripts/checks/check-responsive.mjs",
+        "test:auth-ui": "node scripts/checks/check-auth-design.mjs",
+        "maya:tunnel": "node scripts/utilities/maya-tunnel.mjs"
     },
     "dependencies": {
         "chart.js": "^4.6.3",
