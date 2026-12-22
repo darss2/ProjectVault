@@ -75,3 +75,4 @@ export function IssueFields({equipment,today,initialId}){
   {Number(item?.rental_rate)>0&&(end||days===0)&&<p className="school-policy">Rental total {quote(item,(Date.parse(end)-Date.parse(start))/86400000)}</p>}
  </>
 }
+
