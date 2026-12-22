@@ -7,7 +7,7 @@ function workspaceData(PDO $db,array $actor): array {
  $actor['photo']=$photo->fetchColumn()?:null;
  $data=['profile'=>$actor,'rules'=>schoolCatalog(),'billing'=>billingData($db,$actor)];
  if($actor['role']==='admin'){
-  $data['accounts']=$db->query("SELECT id,name,email,role,enabled FROM users ORDER BY name,id")->fetchAll();
+  $data['accounts']=$db->query("SELECT id,name,email,role,borrower_type,enabled FROM users ORDER BY name,id")->fetchAll();
   $data['activity']=$db->query("SELECT l.id,l.actor_id,u.name,l.action,l.target,UNIX_TIMESTAMP(l.logged_at) AS stamp
    FROM activity_log l LEFT JOIN users u ON u.id=l.actor_id ORDER BY l.id DESC LIMIT 100")->fetchAll();
  }

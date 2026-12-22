@@ -66,6 +66,8 @@ The importer is optional. It skips existing units. The account utilities display
 
 ### Upgrading older installations
 
+For the student and faculty registration update, run `php backend/migrations/migrate-workspace.php` before deploying the new PHP endpoints. Existing accounts keep their permissions and show “Borrower” when no type is recorded. New self-registrations require a student or faculty selection. Both use the customer role.
+
 Back up the database and uploads first. Run the applicable upgrades in order. Each CLI script loads its own SQL or performs its own checks.
 
 ```sh

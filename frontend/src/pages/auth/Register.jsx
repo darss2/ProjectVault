@@ -1,3 +1,4 @@
+import {borrowerTypes} from '../../utils/borrower-type.js';
 import {api} from '../../services/api.js';
 import React,{useState} from 'react';
 import AuthLayout,{PasswordField} from '../../components/layout/AuthLayout.jsx';
@@ -20,6 +21,15 @@ export default function Register({onRegister}){
   <h2>Create your account<span>.</span></h2>
   <p>Request equipment and keep track of your loans with a borrower account.</p>
   <form onSubmit={submit} aria-label="Borrower registration" aria-busy={busy}>
+   <fieldset className="borrower-choice" disabled={busy}>
+    <legend>I am a</legend>
+    <div>{Object.entries(borrowerTypes).map(([value,label])=>
+     <label key={value}>
+      <input type="radio" name="borrower_type" value={value} required/>
+      <span>{label}</span>
+     </label>
+    )}</div>
+   </fieldset>
    <label>Full name<div className="auth-email"><UserRound size={18}/><input name="name" autoComplete="name" required maxLength={100} placeholder="Your full name"/></div></label>
    <label>Email address<div className="auth-email"><Mail size={18}/><input name="email" type="email" autoComplete="email" required maxLength={190} placeholder="you@example.com"/></div></label>
    <PasswordField autoComplete="new-password" minLength={12} maxLength={72} aria-describedby="password-help" placeholder="Create a password" value={password} onChange={event=>setPassword(event.target.value)}/>

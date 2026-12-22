@@ -54,6 +54,9 @@ try{
   await page.screenshot({path:`artifacts/auth/login-${viewport.width}.png`,fullPage:true});
   await page.getByRole('link',{name:'Create an account'}).click();
   await page.getByRole('form',{name:'Borrower registration'}).waitFor();
+  assert.equal(await page.locator('input[name=borrower_type]:checked').count(),0);
+  await page.getByRole('radio',{name:'Student'}).check();
+  await page.getByRole('radio',{name:'Faculty member'}).check();
   await page.locator('input[name=name]').fill('Alex Reyes');
   await page.locator('input[name=email]').fill('alex@example.com');
   await page.locator('input[name=password]').fill('my loan passphrase');
@@ -73,6 +76,7 @@ try{
   await page.getByRole('alert').filter({hasText:'An account already uses this email'}).waitFor();
   await verifyLayout(page);
   assert.equal(submissions[1].action,'register-customer');
+  assert.equal(submissions[1].body.borrower_type,'faculty');
   assert.equal(submissions[1].body.role,undefined,'Registration must not offer a privileged role');
   await page.screenshot({path:`artifacts/auth/register-${viewport.width}.png`,fullPage:true});
   await page.locator('.auth-security-details summary').click();

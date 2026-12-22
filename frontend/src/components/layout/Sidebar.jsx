@@ -24,7 +24,7 @@ export function notices(records,requests,today){
  }));
  return items.concat(requests.filter(r=>r.status!=='Pending').map(r=>({id:r.id,title:'Request '+r.status.toLowerCase(),detail:[r.equipment,r.review_note].filter(Boolean).join(' / ')})));
 }
-export default function Sidebar({admin=false,page,go,logout,name,photo,records,requests,today,maintenance=0,billing}){
+export default function Sidebar({admin=false,page,go,logout,name,accountType,photo,records,requests,today,maintenance=0,billing}){
  const groups=admin?adminGroups:borrowerGroups;
  const key=admin?'admin-rail':'borrower-rail';
  const [rail,setRail]=useState(()=>localStorage.getItem(key)==='1');
@@ -90,7 +90,7 @@ export default function Sidebar({admin=false,page,go,logout,name,photo,records,r
     </div>
    </dialog>
   </nav>
-  <div className="side-bottom"><button className="side-account" title={name} onClick={()=>go(admin?'Settings':'Profile & settings')}><Avatar name={name} photo={photo}/><span>{name}<small>{admin?'Administrator':'Student / Faculty'}</small></span></button>
+  <div className="side-bottom"><button className="side-account" title={name} onClick={()=>go(admin?'Settings':'Profile & settings')}><Avatar name={name} photo={photo}/><span>{name}<small>{admin?'Administrator':accountType}</small></span></button>
   <button className="side-exit" aria-label="Logout" title="Logout" onClick={logout}><LogOut size={18}/></button></div>
  </aside>
 }

@@ -1,3 +1,4 @@
+import {accountLabel} from '../../utils/borrower-type.js';
 import {api} from '../../services/api.js';
 import ProfilePhoto from '../../components/common/ProfilePhoto.jsx';
 import React,{useState} from 'react';
@@ -89,11 +90,11 @@ export function Management({page,workspace,profile,refresh,go,stock=[],demo=fals
   {demo&&<p className="school-policy">Sign in as an administrator to manage live records.</p>}
   {saved&&<p role="status" className="school-policy">Changes saved.</p>}
   {users&&<List title="User accounts" placeholder="Find a user" action={add('Add user')} select={r=>setEditing(r.person)} rows={accounts.map(person=>({
-   id:person.id,title:person.name+(profile.id===person.id?' (you)':''),detail:person.email+' / '+(person.role==='admin'?'Administrator':'Student / Faculty'),label:+person.enabled?'Active':'Suspended',alert:!+person.enabled,person
+   id:person.id,title:person.name+(profile.id===person.id?' (you)':''),detail:person.email+' / '+(accountLabel(person)),label:+person.enabled?'Active':'Suspended',alert:!+person.enabled,person
   }))}/>}
   {settings&&<section className="work-list"><div className="work-tools"><h2>My profile</h2><button className="outline" disabled={demo} onClick={()=>setEditing(profile)}>Edit profile & password</button></div>
    <ProfilePhoto profile={profile} refresh={refresh} disabled={demo}/>
-   <div className="work-row"><span><b>{profile.name}</b><small>{profile.email}</small></span><span className="work-state">{profile.role==='admin'?'Administrator':'Student / Faculty'}</span></div>
+   <div className="work-row"><span><b>{profile.name}</b><small>{profile.email}</small></span><span className="work-state">{accountLabel(profile)}</span></div>
    {page==='Settings'&&<button className="work-row" onClick={()=>go('Categories')}><span><b>Borrowing policies</b><small>Set time limits and review requirements by category.</small></span><ChevronRight size={17}/></button>}
   </section>}
   {(categories||page==='Borrowing guidelines')&&<>
