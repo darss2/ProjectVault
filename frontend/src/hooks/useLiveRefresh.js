@@ -8,3 +8,4 @@ export default function useLiveRefresh(refresh,enabled=true){
   return()=>{clearInterval(timer);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update)};
  },[enabled]);
 }
+
