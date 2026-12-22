@@ -32,3 +32,4 @@ export default function EquipmentImage({src,name='',category,className=''}) {
   </svg>
  </svg>;
 }
+
