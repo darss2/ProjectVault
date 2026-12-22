@@ -1,2 +1,26 @@
 node_modules/
+
+# Secrets
 .env
+.env.*
+!.env.example
+/api/config.local.php
+
+# Build files
+/dist/
+
+# Uploads
+/uploads/*
+!/uploads/.htaccess
+
+# Generated files
+/artifacts/
+.taste-skill/look/
+.gitignore copy
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/
