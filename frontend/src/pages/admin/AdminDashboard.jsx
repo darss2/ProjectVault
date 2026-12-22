@@ -84,3 +84,4 @@ return <View style={{flex:1}}><div className="app admin-app"><Sidebar photo={pro
  {equipment.some(e=>e.name===modal.equipment)&&<label>Return inspection<select name="inspection" required defaultValue=""><option value="" disabled>Select condition</option>{['Available','Pending inspection','Under maintenance','Damaged'].map(s=><option key={s}>{s}</option>)}</select></label>}
  <button type="submit" className="primary submit" disabled={saving}>{saving?'Updating…':'Mark as returned'}</button></form>}</div>}<button className="primary submit" onClick={()=>setModal('rental')}>Create another loan <ArrowUpRight size={16}/></button></>}</div></div>}</View>}
 
+
