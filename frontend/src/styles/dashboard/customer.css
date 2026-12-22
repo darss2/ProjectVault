@@ -4,3 +4,4 @@
 @media(prefers-reduced-motion:reduce){.customer-spinning{animation:none}}
 
 .customer-sidebar>.nav-label{margin-top:38px}.customer-logout{width:100%;justify-content:flex-start;gap:11px;border:1px solid #49403a;border-radius:7px;padding:12px 14px;margin-bottom:20px;color:#efb18c;background:#332c27;font-size:12px;font-weight:600}.customer-logout:hover{background:#44352b}.customer-identity{padding-bottom:18px;border-bottom:0}@media(max-width:700px){.customer-logout{flex-direction:column;justify-content:center;gap:7px;font-size:9px;padding:12px 3px;margin-bottom:14px}.customer-identity{display:none}.customer-sidebar>.nav-label{display:none}}
+
